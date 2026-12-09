@@ -1,0 +1,7 @@
+# Installed one by one by setup.bat. If one fails, the app still works:
+# web3            -> Hardhat blockchain (otherwise a database hash chain is used)
+# psycopg[binary] -> PostgreSQL (otherwise SQLite is used)
+# cryptography    -> encrypted Telegram login (SESSION_PASSPHRASE)
+web3>=6.15
+psycopg[binary]>=3.1
+cryptography>=42

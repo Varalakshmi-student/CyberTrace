@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; --c1: 34 211 238; --c2: 139 92 246; }                       /* CyberTrace home: cyan + violet */
+html[data-platform="telegram"] { --c1: 42 171 238; --c2: 99 102 241; }                      /* Telegram: sky blue + indigo */
+html[data-platform="x"] { --c1: 241 245 249; --c2: 148 163 184; }                           /* X: white + silver */
+html, body, #root { min-height: 100%; }
+body {
+  @apply text-slate-100 antialiased;
+  font-family: "Inter", system-ui, "Segoe UI", sans-serif;
+  background-color: #060913;
+  background-image:
+    radial-gradient(900px 500px at 8% -5%, rgb(var(--c1) / .15), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgb(var(--c2) / .16), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, rgba(52, 211, 153, .08), transparent 60%),
+    linear-gradient(rgba(148, 163, 184, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .045) 1px, transparent 1px);
+  background-size: auto, auto, auto, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+}
+h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; }
+::selection { background: rgb(var(--c1) / .35); }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 8px; } ::-webkit-scrollbar-track { background: transparent; }
+
+/* readable secondary text on the dark theme */
+.text-slate-500 { color: #94a3b8; }
+.border-slate-100, .dark\:border-slate-800, .dark\:border-slate-700 { border-color: rgba(148, 163, 184, .16); }
+input, select, textarea { color: #e2e8f0; }
+input::placeholder { color: #64748b; }
+input:focus, select:focus { outline: none; border-color: rgb(var(--c1)) !important; box-shadow: 0 0 0 3px rgb(var(--c1) / .18); }
+select option { background: #0f1629; }
+details > summary { list-style: none; } details > summary::-webkit-details-marker { display: none; }
+
+.glass { background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); border: 1px solid rgba(148, 163, 184, .16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.glow-cyan { box-shadow: 0 0 0 1px rgb(var(--c1) / .35), 0 8px 40px -8px rgb(var(--c1) / .45); }
+.grad-text { background: linear-gradient(100deg, rgb(var(--c1)), rgb(var(--c2)) 55%, rgb(var(--c1))); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% auto; }
+.mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+
+/* charts (Recharts) on dark */
+.recharts-text, .recharts-legend-item-text { fill: #94a3b8 !important; color: #94a3b8 !important; }
+.recharts-cartesian-grid line { stroke: rgba(148, 163, 184, .14); }
+.recharts-default-tooltip { background: rgba(10, 15, 30, .95) !important; border: 1px solid rgba(148, 163, 184, .25) !important; border-radius: 10px; }
+.recharts-tooltip-label, .recharts-tooltip-item { color: #e2e8f0 !important; }
+
+/* brighter semantic colours on the dark theme */
+.text-red-600 { color: #fb7185; } .text-emerald-600 { color: #34d399; } .text-amber-600, .text-amber-500 { color: #fbbf24; } .text-blue-600 { color: rgb(var(--c1)); }
+.bg-blue-600 { background-image: linear-gradient(90deg, rgb(var(--c1)), rgb(var(--c2))); } .border-blue-600 { border-color: transparent; }
+
+/* X theme is monochrome, so gradient buttons get dark text for contrast */
+html[data-platform="x"] .from-neon-cyan.text-white { color: #0b0f19; }

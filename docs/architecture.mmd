@@ -1,0 +1,16 @@
+flowchart LR
+  TG[Telegram API<br/>Telethon] --> COL
+  XA[X API v2] --> COL[Collector<br/>clean + de-duplicate]
+  COL --> DB[(PostgreSQL / SQLite)]
+  DB --> NLP[NLP<br/>Hugging Face sentiment, emotion,<br/>sarcasm, multilingual]
+  NLP --> AN[Analysis<br/>TF-IDF + K-Means, hashtag spikes,<br/>NetworkX PageRank + communities]
+  DB --> THR[Threat rules<br/>URLs, coordination, bots,<br/>impersonation]
+  AN --> API[FastAPI]
+  THR --> API
+  API --> UI[React dashboard<br/>Recharts + Cytoscape.js]
+  API --> EV[Evidence service<br/>SHA-256]
+  EV --> BC[Solidity EvidenceRegistry<br/>on Hardhat node]
+  EV -. fallback .-> LC[Local hash chain<br/>in database]
+  API --> EX[Exports<br/>CSV + printable report]
+  API --> NT[Alerts to Telegram<br/>Saved Messages]
+  API --> ACC[Accuracy check<br/>precision / recall / F1]

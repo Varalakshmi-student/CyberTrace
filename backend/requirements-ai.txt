@@ -1,0 +1,3 @@
+# Optional but recommended: real NLP models (sentiment, emotion, sarcasm). About 2 GB of downloads the first time.
+transformers>=4.40
+torch>=2.2
